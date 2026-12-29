@@ -77,6 +77,7 @@ for idx, s in enumerate(picked, 1):
     handshake-timeout: 30
     username: vpn
     password: vpn
+    tls-crypt: ""
     ca: |
 {indent(block(cfg, 'ca'))}
     cert: |
