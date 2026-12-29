@@ -1,5 +1,5 @@
 # VPNGate volunteer residential exits - FlClash/mihomo subscription
-# updated: 2026-12-29T04:30:13Z  nodes: 23 (auto-refreshed daily)
+# updated: 2026-12-29T04:48:45Z  nodes: 23 (auto-refreshed daily)
 # WARNING: VPNGate logs connections; volunteers see unencrypted traffic.
 # Borrow for browsing/Telegram only - never log into payment/sensitive accounts.
 mixed-port: 7890
@@ -2083,7 +2083,7 @@ proxies:
         M7muBbF0XN7VO80iJPv+PmIZdEIAkpwKfi201YB+BafCIuGxIF50Vg==
         -----END RSA PRIVATE KEY-----
 proxy-groups:
-  - name: AUTO
+  - name: 纯净家宽
     type: url-test
     proxies:
       - "KR-Dong-gu-Korea-1"
@@ -2112,10 +2112,40 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 100
-  - name: PROXY
+  - name: 4K视频
+    type: url-test
+    proxies:
+      - "KR-Dong-gu-Korea-1"
+      - "JP-Kyoto-OPTAGE-2"
+      - "JP-Mizuhocho-DION-3"
+      - "KR-Suyeong-gu-Korea-4"
+      - "KR-Busan-Korea-5"
+      - "JP-Mattaomiya-OPTAGE-6"
+      - "KR-Daejeon-Korea-7"
+      - "TH-Bangkok-Advanced-8"
+      - "KR-Jongno-gu-Korea-9"
+      - "TH-NakhonRatchasima-Advanced-10"
+      - "KR-Pocheon-si-Korea-11"
+      - "KR-Daedeok-gu-Korea-12"
+      - "JP-Nagoya-Sony-13"
+      - "JP-Okayama-NTT-14"
+      - "KR-Suyeong-gu-Korea-15"
+      - "JP-Minato-SoftBank-16"
+      - "JP-Minato-ku-SoftBank-17"
+      - "JP-Hirakata-OPTAGE-18"
+      - "KR-Namyangju-Korea-19"
+      - "KR-Seongnam-si-Korea-20"
+      - "US-Reno-Charter-21"
+      - "JP-Utsunomiya-NTT-22"
+      - "JP-Osaka-NTT-23"
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 50
+  - name: 节点选择
     type: select
     proxies:
-      - AUTO
+      - 纯净家宽
+      - 4K视频
       - "KR-Dong-gu-Korea-1"
       - "JP-Kyoto-OPTAGE-2"
       - "JP-Mizuhocho-DION-3"
@@ -2140,4 +2170,9 @@ proxy-groups:
       - "JP-Utsunomiya-NTT-22"
       - "JP-Osaka-NTT-23"
 rules:
-  - MATCH,PROXY
+  - DOMAIN-SUFFIX,youtube.com,4K视频
+  - DOMAIN-SUFFIX,googlevideo.com,4K视频
+  - DOMAIN-SUFFIX,ytimg.com,4K视频
+  - DOMAIN-SUFFIX,netflix.com,4K视频
+  - DOMAIN-SUFFIX,nflxvideo.net,4K视频
+  - MATCH,节点选择
