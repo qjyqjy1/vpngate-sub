@@ -102,20 +102,33 @@ dns:
 proxies:
 {chr(10).join(proxies)}
 proxy-groups:
-  - name: AUTO
+  - name: 纯净家宽
     type: url-test
     proxies:
 {chr(10).join('      - "' + n + '"' for n in names)}
     url: https://www.gstatic.com/generate_204
     interval: 300
     tolerance: 100
-  - name: PROXY
+  - name: 4K视频
+    type: url-test
+    proxies:
+{chr(10).join('      - "' + n + '"' for n in names)}
+    url: https://www.gstatic.com/generate_204
+    interval: 180
+    tolerance: 50
+  - name: 节点选择
     type: select
     proxies:
-      - AUTO
+      - 纯净家宽
+      - 4K视频
 {chr(10).join('      - "' + n + '"' for n in names)}
 rules:
-  - MATCH,PROXY
+  - DOMAIN-SUFFIX,youtube.com,4K视频
+  - DOMAIN-SUFFIX,googlevideo.com,4K视频
+  - DOMAIN-SUFFIX,ytimg.com,4K视频
+  - DOMAIN-SUFFIX,netflix.com,4K视频
+  - DOMAIN-SUFFIX,nflxvideo.net,4K视频
+  - MATCH,节点选择
 """
 open('sub.yaml', 'w').write(yaml)
 print('nodes', len(picked), 'written sub.yaml')
